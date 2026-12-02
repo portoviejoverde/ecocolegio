@@ -1,0 +1,32 @@
+ECO PORTOVIEJO – ACTUALIZACIÓN DEL PROYECTO
+
+ARCHIVOS
+- index.html: página web en español, conservando la identidad visual verde original y el escudo integrado en el certificado.
+- supabase_setup.sql: tablas, permisos y almacenamiento privado para cuentas y fotografías.
+
+INCLUYE EN LA PÁGINA
+- Objetivo general y objetivos específicos del proyecto.
+- Información ambiental y puntos limpios (sin inventar ubicaciones reales del colegio).
+- Actividades de participación: reciclar 10 botellas, cuidar plantas, limpiar un espacio y crear un objeto reutilizado.
+- Formulario para crear cuenta/iniciar sesión.
+- Carga privada de fotografías por actividad.
+- Galería del estudiante y panel de revisión para docente.
+- Certificado de reconocimiento con ECO PORTOVIEJO a la izquierda y el escudo del plantel a la derecha; solo se habilita al aprobar las cuatro evidencias obligatorias.
+- Juegos conservados como complemento.
+
+IMPORTANTE: LA CONEXIÓN EN LA NUBE REQUIERE CONFIGURACIÓN
+No es posible activar cuentas, fotos privadas ni revisión docente solamente subiendo el HTML a GitHub Pages. Se necesita un proyecto Supabase gratuito (o equivalente).
+1. Crear un proyecto en https://supabase.com/.
+2. Abrir SQL Editor y ejecutar el contenido de supabase_setup.sql.
+3. En Project Settings > API copiar Project URL y anon/public key.
+4. En index.html buscar ECO_SUPABASE_URL y ECO_SUPABASE_ANON_KEY y reemplazar los dos textos PEGA_AQUI por los valores del proyecto. Nunca pegar la service_role key en el HTML.
+5. Crear una cuenta docente desde la página. Después, en Supabase SQL Editor ejecutar el UPDATE de rol que aparece comentado al final de supabase_setup.sql, sustituyendo el correo por el del docente.
+6. En Authentication > URL Configuration configurar el dominio de GitHub Pages. Para pruebas, también se puede desactivar temporalmente la confirmación de correo; para uso real es preferible mantenerla.
+7. Subir index.html y supabase_setup.sql al repositorio (el SQL puede quedarse como documentación; no se ejecuta desde GitHub).
+
+SEGURIDAD Y ALCANCE
+- El bucket de fotos es privado; las imágenes se muestran con enlaces temporales firmados a usuarios autorizados.
+- El rol docente se asigna manualmente desde el panel SQL para evitar que un estudiante se autoproclame docente.
+- El certificado es una constancia de participación del proyecto; la validación depende de la revisión docente.
+- Los juegos conservan también su respaldo local en el navegador. Cuando hay sesión activa, cada nuevo puntaje se envía a la tabla compartida para que el docente pueda consultar el progreso.
+- La página no afirma que la institución ya haya realizado actividades concretas: las presenta como acciones que se pueden impulsar. Confirma con el plantel las ubicaciones y materiales admitidos por los puntos limpios.
